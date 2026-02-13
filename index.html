@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Geema ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Blurred Background */
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("us.jpg") center/cover no-repeat;
+    filter: blur(12px) brightness(0.6);
+    z-index: -1;
+}
+
+/* Main Container */
+.container {
+    padding: 30px 20px;
+    max-width: 420px;
+    margin: auto;
+}
+
+img {
+    width: 100%;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+h1 {
+    font-size: 26px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.6;
+    display: none;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 28px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4e8a;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+    <img src="us.jpg">
+
+    <h1>Hey Geema ❤️</h1>
+
+    <button onclick="start()">Tap here… slowly 🥺</button>
+
+    <p id="line1">I know you're scared of falling in love.</p>
+    <p id="line2">And I understand why.</p>
+    <p id="line3">But I’m not here to rush you.</p>
+    <p id="line4">I just want you to feel safe with me.</p>
+    <p id="line5">No pressure. No expectations.</p>
+    <p id="line6">Just something real… at your pace.</p>
+    <p id="line7" style="font-weight:bold;">And if one day you trust me with your heart…  
+    I’ll protect it. ❤️</p>
+</div>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6b4a7e66c8.mp3?filename=romantic-background-110397.mp3">
+</audio>
+
+<script>
+let index = 1;
+
+function start() {
+    document.getElementById("music").play();
+    revealText();
+    createHearts();
+}
+
+function revealText() {
+    if(index <= 7) {
+        document.getElementById("line" + index).style.display = "block";
+        index++;
+        setTimeout(revealText, 2000);
+    }
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 800);
+}
+</script>
+
+</body>
+</html>
